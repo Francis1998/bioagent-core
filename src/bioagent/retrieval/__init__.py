@@ -18,7 +18,7 @@ from bioagent.retrieval.pubmed import PubMedClient
 __all__ = [
     "DrugInteractionClient",
     "LocalKnowledgeBase",
-    "build_sample_index",
     "PubMedClient",
     "RetrievalOrchestrator",
+    "build_sample_index",
 ]

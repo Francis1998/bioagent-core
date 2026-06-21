@@ -20,8 +20,8 @@ __all__ = [
     "ESCALATION_MESSAGE",
     "MANDATORY_DISCLAIMER",
     "MEDICAL_SYSTEM_PROMPT",
+    "ScopeEnforcer",
     "hash_pii",
     "hash_pii_dict",
     "redact_fhir_pii",
-    "ScopeEnforcer",
 ]

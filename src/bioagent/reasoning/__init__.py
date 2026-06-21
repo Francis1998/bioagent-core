@@ -17,8 +17,8 @@ from bioagent.reasoning.bayesian import (
 from bioagent.reasoning.engine import ReasoningEngine
 
 __all__ = [
+    "ReasoningEngine",
     "bayesian_score",
     "calibrate_confidence",
     "rank_hypotheses",
-    "ReasoningEngine",
 ]

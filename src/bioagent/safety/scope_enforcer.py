@@ -58,8 +58,8 @@ class ScopeEnforcer:
         Raises:
             ScopeViolationError: If the query is outside scope.
         """
-        from bioagent.models import ClinicalQuery as _CQ
-        if isinstance(query, _CQ):
+        from bioagent.models import ClinicalQuery as _ClinicalQuery
+        if isinstance(query, _ClinicalQuery):
             text = query.query.strip()
             session_id = query.session_id
         else:

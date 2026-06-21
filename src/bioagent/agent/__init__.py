@@ -24,12 +24,12 @@ from bioagent.agent.state_machine import (
 )
 
 __all__ = [
+    "ClinicalAgentStateMachine",
+    "RunContext",
+    "StateMachineError",
     "count_escalations",
     "fetch_run",
     "get_engine",
     "get_recent_runs",
     "persist_run",
-    "ClinicalAgentStateMachine",
-    "RunContext",
-    "StateMachineError",
 ]
