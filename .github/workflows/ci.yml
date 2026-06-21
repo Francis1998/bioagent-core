@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "phase/**", "feat/**", "fix/**"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read   # read-only — no automated commits
+
+env:
+  PYTHON_VERSION: "3.11"
+
+jobs:
+  lint:
+    name: Lint (ruff + mypy)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - run: pip install ".[dev]"
+      - run: ruff check src/
+      - run: ruff format --check src/
+      - run: mypy src/ --ignore-missing-imports
+
+  test:
+    name: Tests (pytest)
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - run: pip install ".[dev]"
+      - run: python scripts/ingest_kb.py --sample
+      - name: Run pytest
+        run: pytest tests/ -v --tb=short --timeout=60 --cov=src/bioagent --cov-report=xml
+        env:
+          OPENAI_API_KEY: "sk-test"
+          ANTHROPIC_API_KEY: "sk-ant-test"
+          GOOGLE_API_KEY: "test"
+          KIMI_API_KEY: "test"
+          PII_HASH_SALT: "ci-test-salt"
+
+  eval-smoke:
+    name: Eval scripts smoke test
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - run: pip install ".[dev]"
+      - run: python scripts/ingest_kb.py --sample
+      - run: python scripts/eval_medqa.py --max-samples 3 --output results/medqa_ci.json
+        env:
+          PII_HASH_SALT: "ci-test-salt"
+      - run: python scripts/eval_drugbank.py --output results/drugbank_ci.json
+      - run: test -f results/medqa_ci.json && test -f results/drugbank_ci.json

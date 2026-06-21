@@ -1,0 +1,78 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "patient-001",
+        "identifier": [{"system": "http://hospital.example.org/mrn", "value": "MRN-SAMPLE-9001"}],
+        "name": [{"text": "[REDACTED — hash before dispatch]"}],
+        "birthDate": "1958-03-22",
+        "gender": "male"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Condition",
+        "code": {
+          "coding": [{"system": "http://snomed.info/sct", "code": "44054006", "display": "Type 2 diabetes mellitus"}],
+          "text": "Type 2 diabetes mellitus"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Condition",
+        "code": {
+          "coding": [{"system": "http://snomed.info/sct", "code": "38341003", "display": "Essential hypertension"}],
+          "text": "Essential hypertension"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "medicationCodeableConcept": {
+          "coding": [{"system": "http://www.nlm.nih.gov/research/umls/rxnorm", "code": "6809", "display": "Metformin"}],
+          "text": "Metformin"
+        },
+        "dosageInstruction": [{"text": "500 mg twice daily", "route": {"coding": [{"display": "oral"}]}, "timing": {"code": {"text": "twice daily"}}}]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "medicationCodeableConcept": {
+          "coding": [{"system": "http://www.nlm.nih.gov/research/umls/rxnorm", "code": "29046", "display": "Lisinopril"}],
+          "text": "Lisinopril"
+        },
+        "dosageInstruction": [{"text": "10 mg once daily"}]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {"coding": [{"system": "http://loinc.org", "code": "4548-4", "display": "Hemoglobin A1c"}], "text": "HbA1c"},
+        "valueQuantity": {"value": 8.2, "unit": "%"},
+        "referenceRange": [{"low": {"value": 4.0}, "high": {"value": 5.6}}],
+        "interpretation": [{"coding": [{"code": "H"}]}]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {"coding": [{"system": "http://loinc.org", "code": "2160-0", "display": "Creatinine"}], "text": "Serum Creatinine"},
+        "valueQuantity": {"value": 1.4, "unit": "mg/dL"},
+        "referenceRange": [{"low": {"value": 0.6}, "high": {"value": 1.2}}],
+        "interpretation": [{"coding": [{"code": "H"}]}]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "code": {"coding": [{"system": "http://snomed.info/sct", "code": "372687004", "display": "Penicillin"}], "text": "Penicillin"}
+      }
+    }
+  ]
+}
